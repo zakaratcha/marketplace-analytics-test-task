@@ -1,0 +1,39 @@
+.RevenueSplit {
+  &-Bar {
+    display: flex;
+    gap: 2px;
+    height: 28px;
+    margin: 14px 0 12px;
+  }
+
+  &-Part {
+    flex-basis: 0;
+    min-width: 2px;
+    border-radius: 4px;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  &-Legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &-Color {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 3px;
+  }
+
+  &-Share {
+    color: var(--muted);
+  }
+}

@@ -1,0 +1,10 @@
+.Bar {
+  display: block;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background: var(--series-1);
+
+  &_loss {
+    background: var(--loss);
+  }
+}

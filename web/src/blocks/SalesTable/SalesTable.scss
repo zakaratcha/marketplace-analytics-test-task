@@ -1,0 +1,15 @@
+.SalesTable {
+  &-Value_negative {
+    color: var(--critical);
+  }
+
+  &-Note {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  &-Lot {
+    display: block;
+  }
+}

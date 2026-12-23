@@ -1,0 +1,40 @@
+.Button {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--wash);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  &_primary {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+
+    &:hover {
+      background: var(--ink);
+      opacity: 0.85;
+    }
+  }
+
+  &_link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-align: left;
+
+    &:hover {
+      background: none;
+      text-decoration: underline;
+    }
+  }
+}

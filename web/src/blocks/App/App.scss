@@ -1,0 +1,75 @@
+.App {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+
+  &-Header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &-Title {
+    font-size: 22px;
+  }
+
+  &-Actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &-Notice:not(:empty) {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--wash);
+  }
+
+  &-Error {
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  &-Loading {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    z-index: 1;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--surface);
+    transform: translateX(-50%);
+    animation: App-appear 0.15s 0.3s backwards;
+  }
+
+  &-Content {
+    display: grid;
+    gap: 16px;
+    transition: opacity 0.15s;
+
+    /* Задержка убирает мигание, когда ответ приходит сразу. */
+    &_loading {
+      opacity: 0.4;
+      transition-delay: 0.3s;
+    }
+  }
+
+  &-Columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+    min-width: 0;
+  }
+}
+
+@keyframes App-appear {
+  from {
+    opacity: 0;
+  }
+}

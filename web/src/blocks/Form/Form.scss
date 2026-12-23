@@ -1,0 +1,29 @@
+.Form {
+  display: grid;
+  gap: 14px;
+
+  &-Row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+  }
+
+  &-Group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &-Legend {
+    margin-bottom: 8px;
+    padding: 0;
+    color: var(--muted);
+  }
+
+  &-Actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+  }
+}

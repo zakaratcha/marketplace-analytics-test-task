@@ -1,0 +1,18 @@
+.Panel {
+  min-width: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--surface);
+
+  &-Head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &-Title {
+    font-size: 17px;
+  }
+}

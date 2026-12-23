@@ -1,0 +1,9 @@
+.Message {
+  margin-top: 10px;
+  color: var(--muted);
+
+  &_error {
+    margin-bottom: 10px;
+    color: var(--critical);
+  }
+}

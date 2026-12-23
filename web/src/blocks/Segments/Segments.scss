@@ -1,0 +1,22 @@
+.Segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+
+  &-Item {
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--wash);
+    }
+
+    &_active {
+      border-color: var(--accent);
+      background: var(--wash);
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.Expenses {
+  &-Types {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &-Type {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &-Subtitle {
+    margin: 20px 0 4px;
+    font-size: 14px;
+  }
+}
