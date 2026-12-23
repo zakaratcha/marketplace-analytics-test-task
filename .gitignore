@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-web/
+*.db
+*.db-*
+*.tsbuildinfo
+.env

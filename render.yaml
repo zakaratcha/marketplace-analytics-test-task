@@ -1,0 +1,17 @@
+# Демо на бесплатном тарифе Render. Диск там временный:
+# после сна или перезапуска база создаётся заново из data/seed.json.
+services:
+  - type: web
+    name: marketplace-analytics
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Сборке нужны TypeScript и Vite, они лежат в devDependencies.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node dist/main.js
+    healthCheckPath: /api/catalog
+    envVars:
+      - key: NODE_VERSION
+        value: "24.23.0"
+      - key: HOST
+        value: 0.0.0.0

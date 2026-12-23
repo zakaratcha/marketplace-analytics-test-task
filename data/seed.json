@@ -1,0 +1,25 @@
+{
+  "marketplaces": [
+    { "code": "ozon", "name": "Ozon" },
+    { "code": "wb", "name": "Wildberries" }
+  ],
+  "receipts": [
+    { "date": "2026-12-01", "product": "Товар А", "quantity": 1, "unitCostRub": 800 },
+    { "date": "2026-12-03", "product": "Товар А", "quantity": 3, "unitCostRub": 1000 },
+    { "date": "2026-12-04", "product": "Товар Б", "quantity": 5, "unitCostRub": 600 }
+  ],
+  "sales": [
+    {
+      "date": "2026-12-05", "marketplace": "ozon", "product": "Товар А", "quantity": 2, "unitPriceRub": 1500,
+      "expensesRub": { "commission": 300, "logistics": 100, "ads": 150 }
+    },
+    {
+      "date": "2026-12-06", "marketplace": "wb", "product": "Товар А", "quantity": 1, "unitPriceRub": 1500,
+      "expensesRub": { "commission": 150, "logistics": 50, "ads": 100 }
+    },
+    {
+      "date": "2026-12-07", "marketplace": "ozon", "product": "Товар Б", "quantity": 2, "unitPriceRub": 1200,
+      "expensesRub": { "commission": 240, "logistics": 120, "ads": 80 }
+    }
+  ]
+}

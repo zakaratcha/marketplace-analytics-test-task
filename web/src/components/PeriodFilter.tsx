@@ -1,0 +1,60 @@
+import type { Period } from '../api';
+import { isoDate } from '../format';
+
+interface Props {
+  period: Period;
+  onChange: (period: Period) => void;
+}
+
+function getPresets(): { name: string; period: Period }[] {
+  const today = new Date();
+  const shift = (days: number) =>
+    isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + days));
+  const month = (offset: number, day: number) =>
+    isoDate(new Date(today.getFullYear(), today.getMonth() + offset, day));
+
+  return [
+    { name: 'Всё время', period: { from: '', to: '' } },
+    { name: 'Вчера', period: { from: shift(-1), to: shift(-1) } },
+    { name: '7 дней', period: { from: shift(-6), to: shift(0) } },
+    { name: 'Этот месяц', period: { from: month(0, 1), to: month(1, 0) } },
+    { name: 'Прошлый месяц', period: { from: month(-1, 1), to: month(0, 0) } },
+  ];
+}
+
+export function PeriodFilter({ period, onChange }: Props) {
+  return (
+    <div className="period" role="group" aria-label="Период">
+      <div className="segments">
+        {getPresets().map(({ name, period: preset }) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={preset.from === period.from && preset.to === period.to}
+            onClick={() => onChange(preset)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <label>
+        с{' '}
+        <input
+          type="date"
+          value={period.from}
+          max={period.to || undefined}
+          onChange={(event) => onChange({ ...period, from: event.target.value })}
+        />
+      </label>
+      <label>
+        по{' '}
+        <input
+          type="date"
+          value={period.to}
+          min={period.from || undefined}
+          onChange={(event) => onChange({ ...period, to: event.target.value })}
+        />
+      </label>
+    </div>
+  );
+}
