@@ -1,5 +1,5 @@
 import type { Dashboard } from '../../../src/analytics/analytics.types';
-import { date, money, pastDate } from '../format';
+import { date, integer, money, pastDate } from '../format';
 
 interface Props {
   stock: Dashboard['stock'];
@@ -44,7 +44,7 @@ export function Stock({ stock, asOf }: Props) {
                     <b>{money(value)}</b>
                   </td>
                   <td className="number">
-                    <b>{remaining}</b>
+                    <b>{integer(remaining)}</b>
                   </td>
                   <td />
                 </tr>
@@ -53,7 +53,7 @@ export function Stock({ stock, asOf }: Props) {
                     <td>партия от {date(lot.receivedOn)}</td>
                     <td className="number">{money(lot.value)}</td>
                     <td className="number">
-                      {lot.remaining} из {lot.received}
+                      {integer(lot.remaining)} из {integer(lot.received)}
                     </td>
                     <td className="number">{money(lot.unitCost)}</td>
                   </tr>

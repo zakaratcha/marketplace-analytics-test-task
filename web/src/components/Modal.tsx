@@ -16,6 +16,8 @@ export function Modal({ title, wide, onClose, children }: Props) {
   useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
+    // autoFocus срабатывает раньше showModal, и фокус достаётся кнопке «Закрыть».
+    dialog?.querySelector<HTMLElement>('input, select')?.focus();
     return () => dialog?.close();
   }, []);
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReportRow } from '../../../src/analytics/analytics.types';
 import { margin } from '../../../src/analytics/metrics';
-import { money, percent } from '../format';
+import { integer, money, percent } from '../format';
 import { type Grouping, groupReport, type Scope } from '../metrics';
 
 const GROUPINGS: { value: Grouping; name: string }[] = [
@@ -76,7 +76,7 @@ export function Profitability({ report, onOpen }: Props) {
                     <td className="number">{money(group.revenue)}</td>
                     <td className="number">{money(group.cost)}</td>
                     <td className="number">{money(group.expenses)}</td>
-                    <td className="number">{group.quantity}</td>
+                    <td className="number">{integer(group.quantity)}</td>
                   </tr>
                 );
               })}

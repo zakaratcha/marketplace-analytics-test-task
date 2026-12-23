@@ -15,16 +15,26 @@ interface Props {
 export function DateInput({ value, min = EARLIEST_DATE, max, onChange }: Props) {
   const ref = useRef<HTMLInputElement>(null);
 
-  const showValue = () => {
+  useEffect(() => {
     if (ref.current && ref.current.value !== value) ref.current.value = value;
-  };
-  useEffect(showValue, [value]);
+  }, [value]);
 
   const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
     if (target.value === '' || target.value >= EARLIEST_DATE) onChange(target.value);
   };
 
   return (
-    <input ref={ref} type="date" defaultValue={value} min={min} max={max} onChange={handleChange} onBlur={showValue} />
+    <input
+      ref={ref}
+      type="date"
+      defaultValue={value}
+      min={min}
+      max={max}
+      onChange={handleChange}
+      // У недописанной даты value пустой, поэтому поле перезаписывается без сравнения.
+      onBlur={({ target }) => {
+        target.value = value;
+      }}
+    />
   );
 }

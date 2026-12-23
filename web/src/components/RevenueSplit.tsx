@@ -10,18 +10,23 @@ const PARTS = [
 ] as const;
 
 export function RevenueSplit({ totals }: { totals: Metrics }) {
-  if (totals.revenue === 0) {
+  const parts = PARTS.filter(({ key }) => totals[key] > 0);
+
+  if (parts.length === 0) {
     return (
       <section className="panel">
         <h2>Куда уходит выручка</h2>
-        <p className="empty">За этот период продаж нет. Выберите другой период или добавьте продажу.</p>
+        <p className="empty">
+          {totals.quantity === 0
+            ? 'За этот период продаж нет. Выберите другой период или добавьте продажу.'
+            : 'За этот период нет ни выручки, ни затрат.'}
+        </p>
       </section>
     );
   }
 
   // При убытке затраты больше выручки, поэтому доли считаются от суммы затрат.
   const isLoss = totals.profit < 0;
-  const parts = PARTS.filter(({ key }) => totals[key] > 0);
   const whole = parts.reduce((sum, { key }) => sum + totals[key], 0);
 
   return (

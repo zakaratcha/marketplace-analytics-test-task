@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { sumMetrics } from '../../../src/analytics/metrics';
 import type { Sale } from '../../../src/sales/sales.types';
-import { date, money } from '../format';
+import { date, integer, money } from '../format';
 import type { MetricKey } from '../metrics';
 
 interface Props {
@@ -37,11 +37,11 @@ export function SalesTable({ sales, metric }: Props) {
   const cellClass = (key: MetricKey) => (isActive(key) ? 'number active' : 'number');
 
   const explain = (sale: Sale, key: MetricKey) => {
-    if (key === 'revenue') return `${sale.quantity} × ${money(sale.unitPrice)}`;
+    if (key === 'revenue') return `${integer(sale.quantity)} × ${money(sale.unitPrice)}`;
     if (key !== 'cost') return null;
     return sale.lots.map((lot) => (
       <span key={lot.receiptId}>
-        {lot.quantity} × {money(lot.unitCost)}, партия от {date(lot.receivedOn)}
+        {integer(lot.quantity)} × {money(lot.unitCost)}, партия от {date(lot.receivedOn)}
       </span>
     ));
   };

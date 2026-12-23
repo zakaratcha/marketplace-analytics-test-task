@@ -42,34 +42,36 @@ export function Expenses({ report, totals, onOpen }: Props) {
             ))}
           </ul>
           <h3>Товары с самыми большими расходами</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Товар и площадка</th>
-                <th className="number">Расходы</th>
-                <th className="number">От выручки</th>
-              </tr>
-            </thead>
-            <tbody>
-              {heaviest.map(({ key, name, expenses, revenue, productId, marketplace }) => (
-                <tr key={key}>
-                  <td>
-                    <button
-                      type="button"
-                      className="link"
-                      onClick={() => onOpen({ title: `Расходы: ${name}`, metric: 'expenses', productId, marketplace })}
-                    >
-                      {name}
-                    </button>
-                  </td>
-                  <td className="number">
-                    <b>{money(expenses)}</b>
-                  </td>
-                  <td className="number">{percent(revenue === 0 ? null : expenses / revenue)}</td>
+          <div className="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Товар и площадка</th>
+                  <th className="number">Расходы</th>
+                  <th className="number">От выручки</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {heaviest.map(({ key, name, expenses, revenue, productId, marketplace }) => (
+                  <tr key={key}>
+                    <td>
+                      <button
+                        type="button"
+                        className="link"
+                        onClick={() => onOpen({ title: `Расходы: ${name}`, metric: 'expenses', productId, marketplace })}
+                      >
+                        {name}
+                      </button>
+                    </td>
+                    <td className="number">
+                      <b>{money(expenses)}</b>
+                    </td>
+                    <td className="number">{percent(revenue === 0 ? null : expenses / revenue)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </section>

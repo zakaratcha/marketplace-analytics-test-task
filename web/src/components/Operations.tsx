@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Receipt } from '../../../src/inventory/inventory.types';
 import type { Sale } from '../../../src/sales/sales.types';
-import { date, money } from '../format';
+import { date, integer, money } from '../format';
 import { SalesTable } from './SalesTable';
 
 export function Operations({ sales, receipts }: { sales: Sale[]; receipts: Receipt[] }) {
@@ -45,7 +45,7 @@ function ReceiptsTable({ receipts }: { receipts: Receipt[] }) {
             <tr key={receipt.id}>
               <td>{date(receipt.receivedOn)}</td>
               <td>{receipt.productName}</td>
-              <td className="number">{receipt.quantity}</td>
+              <td className="number">{integer(receipt.quantity)}</td>
               <td className="number">{money(receipt.unitCost)}</td>
               <td className="number">{money(receipt.total)}</td>
             </tr>

@@ -14,8 +14,8 @@ interface Props {
 
 /** Главные цифры в виде равенства: сразу видно, из чего сложилась прибыль. */
 export function Summary({ totals, stock, asOf, onOpen }: Props) {
-  const terms: { metric: MetricKey; name: string; sign?: string }[] = [
-    { metric: 'revenue', name: 'Выручка' },
+  const terms: { metric: MetricKey; name: string; sign: string }[] = [
+    { metric: 'revenue', name: 'Выручка', sign: '=' },
     { metric: 'cost', name: 'Себестоимость', sign: '−' },
     { metric: 'expenses', name: 'Расходы площадок', sign: '−' },
   ];
@@ -33,10 +33,9 @@ export function Summary({ totals, stock, asOf, onOpen }: Props) {
           <strong className={totals.profit < 0 ? 'negative' : undefined}>{money(totals.profit)}</strong>
           <span className="figure-note">маржинальность {percent(margin(totals))}</span>
         </button>
-        <span className="sign">=</span>
         {terms.map(({ metric, name, sign }) => (
           <div className="term" key={metric}>
-            {sign && <span className="sign">{sign}</span>}
+            <span className="sign">{sign}</span>
             <button type="button" className="figure" onClick={() => onOpen({ title: name, metric })}>
               <span className="figure-name">{name}</span>
               <strong>{money(totals[metric])}</strong>

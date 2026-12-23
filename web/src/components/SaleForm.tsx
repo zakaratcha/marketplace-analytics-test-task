@@ -3,6 +3,7 @@ import { EARLIEST_DATE } from '../../../src/common/dates';
 import { createSale } from '../api';
 import { isoDate } from '../format';
 import { EXPENSE_TYPES } from '../metrics';
+import { NumberInput } from './NumberInput';
 import { integer, kopecks, text, useSubmit } from './useSubmit';
 
 export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (date: string) => void }) {
@@ -28,7 +29,7 @@ export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (dat
       <div className="fields">
         <label>
           Товар
-          <select name="productId" required autoFocus>
+          <select name="productId" required>
             {catalog.products.map(({ id, name }) => (
               <option key={id} value={id}>
                 {name}
@@ -61,11 +62,11 @@ export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (dat
       <div className="fields">
         <label>
           Количество, шт.
-          <input name="quantity" type="number" min={1} step={1} required />
+          <NumberInput name="quantity" min={1} step={1} required />
         </label>
         <label>
           Цена за штуку, ₽
-          <input name="unitPrice" type="number" min={0} step={0.01} required />
+          <NumberInput name="unitPrice" min={0} step={0.01} required />
         </label>
       </div>
       <fieldset>
@@ -74,7 +75,7 @@ export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (dat
           {EXPENSE_TYPES.map(({ key, name }) => (
             <label key={key}>
               {name}
-              <input name={key} type="number" min={0} step={0.01} defaultValue={0} required />
+              <NumberInput name={key} min={0} step={0.01} defaultValue={0} required />
             </label>
           ))}
         </div>

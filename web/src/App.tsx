@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Dashboard } from '../../src/analytics/analytics.types';
 import type { Catalog } from '../../src/catalog/catalog.types';
-import { getCatalog, getDashboard, type Period, resetDemo } from './api';
+import { getCatalog, getDashboard, type Period } from './api';
 import { Details } from './components/Details';
 import { Expenses } from './components/Expenses';
 import { Modal } from './components/Modal';
@@ -9,6 +9,7 @@ import { Operations } from './components/Operations';
 import { PeriodFilter } from './components/PeriodFilter';
 import { Profitability } from './components/Profitability';
 import { ReceiptForm } from './components/ReceiptForm';
+import { ResetConfirm } from './components/ResetConfirm';
 import { RevenueSplit } from './components/RevenueSplit';
 import { SaleForm } from './components/SaleForm';
 import { Stock } from './components/Stock';
@@ -24,8 +25,6 @@ interface Loaded {
   /** Период, за который посчитаны эти данные. Выбранный в фильтре уже может быть другим. */
   period: Period;
 }
-
-const RESET_WARNING = 'Все добавленные поступления и продажи удалятся, останутся данные из data/seed.json.';
 
 export function App() {
   const [period, setPeriod] = useState<Period>({ from: '', to: '' });
@@ -66,14 +65,13 @@ export function App() {
     setNotice(`Операция сохранена.${isVisible ? '' : ` Её дата ${date(savedOn)} не входит в выбранный период.`}`);
     refresh();
   };
-  const handleReset = () =>
-    resetDemo()
-      .then(() => setNotice('Тестовые данные возвращены.'))
-      .catch((reason: Error) => setNotice(`Данные не сброшены. ${reason.message}`))
-      .finally(() => {
-        closeDialog();
-        refresh();
-      });
+  const handleReset = () => {
+    closeDialog();
+    setNotice('Тестовые данные возвращены.');
+    refresh();
+    // Кнопка сброса внизу страницы, а сообщение и цифры вверху.
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <div className="page">
@@ -104,9 +102,11 @@ export function App() {
         </div>
       )}
 
-      {/* При ошибке прежние цифры скрыты: они посчитаны за другой период. */}
+      <p role="status">{loading && <span className="loading-note">Загружаем…</span>}</p>
+
+      {/* При ошибке прежние цифры скрыты, при загрузке недоступны: они посчитаны за другой период. */}
       {data && !error && (
-        <main className={loading ? 'loading' : undefined} aria-busy={loading}>
+        <main className={loading ? 'loading' : undefined} aria-busy={loading} inert={loading}>
           <Summary totals={data.dashboard.totals} stock={data.dashboard.stock} asOf={data.period.to} onOpen={setScope} />
           <RevenueSplit totals={data.dashboard.totals} />
           <Profitability report={data.dashboard.report} onOpen={setScope} />
@@ -140,15 +140,7 @@ export function App() {
       )}
       {dialog === 'reset' && (
         <Modal title="Вернуть тестовые данные?" onClose={closeDialog}>
-          <p>{RESET_WARNING}</p>
-          <div className="form-actions">
-            <button type="button" onClick={closeDialog}>
-              Отмена
-            </button>
-            <button type="button" className="primary" onClick={handleReset}>
-              Удалить и вернуть
-            </button>
-          </div>
+          <ResetConfirm onDone={handleReset} onCancel={closeDialog} />
         </Modal>
       )}
     </div>

@@ -185,8 +185,29 @@ main > *,
   min-width: 0;
 }
 
+/* Задержка убирает мигание, когда ответ приходит сразу. */
 main.loading {
-  opacity: 0.6;
+  opacity: 0.4;
+  transition-delay: 0.3s;
+}
+
+.loading-note {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 1;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  transform: translateX(-50%);
+  animation: appear 0.15s 0.3s backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
 .panel {
@@ -330,8 +351,15 @@ td {
 
 th:first-child,
 td:first-child {
-  min-width: 90px;
+  min-width: 110px;
   padding-left: 0;
+  overflow-wrap: anywhere;
+}
+
+/* На телефоне рядом с названием должна поместиться себестоимость с партиями. */
+.calculation th:first-child,
+.calculation td:first-child {
+  min-width: 90px;
 }
 
 th {
@@ -423,6 +451,15 @@ tfoot td {
 }
 
 /* Окна и формы */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Страница под открытым окном не прокручивается. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 dialog {
   width: min(480px, calc(100vw - 24px));
   max-height: calc(100vh - 40px);
@@ -500,13 +537,44 @@ legend {
   margin-top: 6px;
 }
 
-@media (max-width: 820px) {
-  .summary {
-    grid-template-columns: 1fr;
+@media (max-width: 1100px) {
+  .equation {
+    justify-content: flex-start;
+    column-gap: 20px;
   }
 
   .figure.hero {
     width: 100%;
+  }
+}
+
+/* На телефоне формула читается столбиком, как чек. */
+@media (max-width: 560px) {
+  .term {
+    width: 100%;
+  }
+
+  .term .sign {
+    width: 24px;
+    text-align: center;
+  }
+
+  .term .figure {
+    flex: 1;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .term .figure strong {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 820px) {
+  .summary {
+    grid-template-columns: 1fr;
   }
 
   .bar-cell {

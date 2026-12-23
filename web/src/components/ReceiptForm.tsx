@@ -2,6 +2,7 @@ import type { Product } from '../../../src/catalog/catalog.types';
 import { EARLIEST_DATE } from '../../../src/common/dates';
 import { createReceipt } from '../api';
 import { isoDate } from '../format';
+import { NumberInput } from './NumberInput';
 import { integer, kopecks, text, useSubmit } from './useSubmit';
 
 export function ReceiptForm({ products, onSaved }: { products: Product[]; onSaved: (date: string) => void }) {
@@ -20,7 +21,7 @@ export function ReceiptForm({ products, onSaved }: { products: Product[]; onSave
     <form onSubmit={handleSubmit}>
       <label>
         Товар
-        <input name="product" list="products" required maxLength={200} autoComplete="off" autoFocus />
+        <input name="product" list="products" required maxLength={200} autoComplete="off" />
         <small>Выберите из списка или введите название нового.</small>
       </label>
       <datalist id="products">
@@ -42,11 +43,11 @@ export function ReceiptForm({ products, onSaved }: { products: Product[]; onSave
       <div className="fields">
         <label>
           Количество, шт.
-          <input name="quantity" type="number" min={1} step={1} required />
+          <NumberInput name="quantity" min={1} step={1} required />
         </label>
         <label>
           Цена закупки за штуку, ₽
-          <input name="unitCost" type="number" min={0} step={0.01} required />
+          <NumberInput name="unitCost" min={0} step={0.01} required />
         </label>
       </div>
       {error && (
