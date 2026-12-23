@@ -122,6 +122,13 @@ describe('новые операции', () => {
     expect(stock.value).toBe(rub(3 * 1000 + 3 * 600));
   });
 
+  it('поступление с другим регистром и пробелами попадает к тому же товару', () => {
+    inventory.addReceipt({ date: '2026-12-08', productName: ' товар  а ', quantity: 1, unitCost: rub(900) });
+
+    const { stock } = analytics.getDashboard(ALL_TIME);
+    expect(stock.lots.filter(({ productId }) => productId === productA)).toHaveLength(2);
+  });
+
   it('продажа сверх остатка отклоняется и ничего не меняет', () => {
     const before = analytics.getDashboard(ALL_TIME);
 

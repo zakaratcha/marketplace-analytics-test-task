@@ -16,7 +16,7 @@ export function money(kopecks: number): string {
 
 export const count = (value: number) => `${whole.format(value)} шт.`;
 
-export const percent = (share: number | null) => (share === null ? 'нет' : minus(percentFormat.format(share)));
+export const percent = (share: number | null) => (share === null ? '–' : minus(percentFormat.format(share)));
 
 export const date = (iso: string) => iso.split('-').reverse().join('.');
 

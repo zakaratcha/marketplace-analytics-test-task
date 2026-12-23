@@ -18,13 +18,21 @@ import type { Scope } from './metrics';
 
 type Dialog = 'receipt' | 'sale' | 'reset' | null;
 
+interface Loaded {
+  dashboard: Dashboard;
+  catalog: Catalog;
+  /** Период, за который посчитаны эти данные. Выбранный в фильтре уже может быть другим. */
+  period: Period;
+}
+
 const RESET_WARNING = 'Все добавленные поступления и продажи удалятся, останутся данные из data/seed.json.';
 
 export function App() {
   const [period, setPeriod] = useState<Period>({ from: '', to: '' });
   const [version, setVersion] = useState(0);
-  const [data, setData] = useState<{ dashboard: Dashboard; catalog: Catalog } | null>(null);
+  const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [scope, setScope] = useState<Scope | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -36,7 +44,7 @@ export function App() {
     Promise.all([getDashboard(period), getCatalog()])
       .then(([dashboard, catalog]) => {
         if (stale) return;
-        setData({ dashboard, catalog });
+        setData({ dashboard, catalog, period });
         setError('');
       })
       .catch((reason: Error) => !stale && setError(reason.message))
@@ -47,10 +55,25 @@ export function App() {
   }, [period, version]);
 
   const closeDialog = () => setDialog(null);
-  const handleSaved = () => {
-    closeDialog();
-    setVersion((current) => current + 1);
+  const refresh = () => setVersion((current) => current + 1);
+  const handlePeriodChange = (next: Period) => {
+    setNotice('');
+    setPeriod(next);
   };
+  const handleSaved = (savedOn: string) => {
+    const isVisible = (!period.from || savedOn >= period.from) && (!period.to || savedOn <= period.to);
+    closeDialog();
+    setNotice(`Операция сохранена.${isVisible ? '' : ` Её дата ${date(savedOn)} не входит в выбранный период.`}`);
+    refresh();
+  };
+  const handleReset = () =>
+    resetDemo()
+      .then(() => setNotice('Тестовые данные возвращены.'))
+      .catch((reason: Error) => setNotice(`Данные не сброшены. ${reason.message}`))
+      .finally(() => {
+        closeDialog();
+        refresh();
+      });
 
   return (
     <div className="page">
@@ -66,22 +89,30 @@ export function App() {
         </div>
       </header>
 
-      <PeriodFilter period={period} onChange={setPeriod} />
+      <PeriodFilter period={period} onChange={handlePeriodChange} />
+
+      <p className="notice" role="status">
+        {notice}
+      </p>
 
       {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
+        <div className="panel" role="alert">
+          <p className="error">{error}</p>
+          <button type="button" onClick={refresh}>
+            Повторить
+          </button>
+        </div>
       )}
 
-      {data && (
+      {/* При ошибке прежние цифры скрыты: они посчитаны за другой период. */}
+      {data && !error && (
         <main className={loading ? 'loading' : undefined} aria-busy={loading}>
           <Summary totals={data.dashboard.totals} stock={data.dashboard.stock} onOpen={setScope} />
           <RevenueSplit totals={data.dashboard.totals} />
           <Profitability report={data.dashboard.report} onOpen={setScope} />
           <div className="columns">
             <Expenses report={data.dashboard.report} totals={data.dashboard.totals} onOpen={setScope} />
-            <Stock stock={data.dashboard.stock} asOf={period.to && date(period.to)} />
+            <Stock stock={data.dashboard.stock} asOf={data.period.to} />
           </div>
           <Operations sales={data.dashboard.sales} receipts={data.dashboard.receipts} />
           <footer>
@@ -114,18 +145,7 @@ export function App() {
             <button type="button" onClick={closeDialog}>
               Отмена
             </button>
-            <button
-              type="button"
-              className="primary"
-              onClick={() =>
-                resetDemo()
-                  .then(handleSaved)
-                  .catch((reason: Error) => {
-                    closeDialog();
-                    setError(reason.message);
-                  })
-              }
-            >
+            <button type="button" className="primary" onClick={handleReset}>
               Удалить и вернуть
             </button>
           </div>

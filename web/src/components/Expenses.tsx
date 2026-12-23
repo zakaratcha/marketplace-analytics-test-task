@@ -3,6 +3,8 @@ import type { Metrics } from '../../../src/sales/sales.types';
 import { money, percent } from '../format';
 import { EXPENSE_TYPES, groupReport, type Scope } from '../metrics';
 
+const TOP_SIZE = 5;
+
 interface Props {
   report: ReportRow[];
   totals: Metrics;
@@ -14,11 +16,10 @@ export function Expenses({ report, totals, onOpen }: Props) {
     (a, b) => b.amount - a.amount,
   );
   const largest = Math.max(...types.map(({ amount }) => amount), 1);
-  // Доля от выручки сравнивает товары честнее суммы: у крупного товара расходы больше всегда.
   const heaviest = groupReport(report, 'both')
-    .filter(({ revenue }) => revenue > 0)
-    .sort((a, b) => b.expenses / b.revenue - a.expenses / a.revenue)
-    .slice(0, 5);
+    .filter(({ expenses }) => expenses > 0)
+    .sort((a, b) => b.expenses - a.expenses)
+    .slice(0, TOP_SIZE);
 
   return (
     <section className="panel">
@@ -40,8 +41,15 @@ export function Expenses({ report, totals, onOpen }: Props) {
               </li>
             ))}
           </ul>
-          <h3>Больше всего расходов на рубль выручки</h3>
+          <h3>Товары с самыми большими расходами</h3>
           <table>
+            <thead>
+              <tr>
+                <th>Товар и площадка</th>
+                <th className="number">Расходы</th>
+                <th className="number">От выручки</th>
+              </tr>
+            </thead>
             <tbody>
               {heaviest.map(({ key, name, expenses, revenue, productId, marketplace }) => (
                 <tr key={key}>
@@ -54,10 +62,10 @@ export function Expenses({ report, totals, onOpen }: Props) {
                       {name}
                     </button>
                   </td>
-                  <td className="number">{money(expenses)}</td>
                   <td className="number">
-                    <b>{percent(expenses / revenue)}</b>
+                    <b>{money(expenses)}</b>
                   </td>
+                  <td className="number">{percent(revenue === 0 ? null : expenses / revenue)}</td>
                 </tr>
               ))}
             </tbody>

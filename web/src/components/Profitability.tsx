@@ -40,13 +40,13 @@ export function Profitability({ report, onOpen }: Props) {
             <thead>
               <tr>
                 <th>{grouping === 'marketplace' ? 'Площадка' : 'Товар'}</th>
-                <th className="number">Продано, шт.</th>
+                <th className="number">Прибыль</th>
+                <th className="bar-cell" aria-hidden="true" />
+                <th className="number">Маржа</th>
                 <th className="number">Выручка</th>
                 <th className="number">Себестоимость</th>
                 <th className="number">Расходы</th>
-                <th className="number">Маржа</th>
-                <th className="number">Прибыль</th>
-                <th className="bar-cell" aria-hidden="true" />
+                <th className="number">Продано, шт.</th>
               </tr>
             </thead>
             <tbody>
@@ -63,11 +63,6 @@ export function Profitability({ report, onOpen }: Props) {
                         {name}
                       </button>
                     </td>
-                    <td className="number">{group.quantity}</td>
-                    <td className="number">{money(group.revenue)}</td>
-                    <td className="number">{money(group.cost)}</td>
-                    <td className="number">{money(group.expenses)}</td>
-                    <td className="number">{percent(margin(group))}</td>
                     <td className={group.profit < 0 ? 'number negative' : 'number'}>
                       <b>{money(group.profit)}</b>
                     </td>
@@ -77,6 +72,11 @@ export function Profitability({ report, onOpen }: Props) {
                         style={{ width: `${(Math.abs(group.profit) / largest) * 100}%` }}
                       />
                     </td>
+                    <td className="number">{percent(margin(group))}</td>
+                    <td className="number">{money(group.revenue)}</td>
+                    <td className="number">{money(group.cost)}</td>
+                    <td className="number">{money(group.expenses)}</td>
+                    <td className="number">{group.quantity}</td>
                   </tr>
                 );
               })}

@@ -1,7 +1,7 @@
 import { type FormEvent, useState } from 'react';
 
-/** Отправка формы: блокирует повторное нажатие и показывает ошибку сервера. */
-export function useSubmit(save: (form: FormData) => Promise<unknown>, onSaved: () => void) {
+/** Отправка формы операции: блокирует повторное нажатие и показывает ошибку сервера. */
+export function useSubmit(save: (form: FormData) => Promise<unknown>, onSaved: (date: string) => void) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
 
@@ -12,7 +12,7 @@ export function useSubmit(save: (form: FormData) => Promise<unknown>, onSaved: (
     setError('');
     try {
       await save(form);
-      onSaved();
+      onSaved(text(form, 'date'));
     } catch (reason) {
       setError((reason as Error).message);
       setPending(false);

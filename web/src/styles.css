@@ -414,6 +414,13 @@ tfoot td {
   color: var(--muted);
 }
 
+.notice:not(:empty) {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--wash);
+}
+
 /* Окна и формы */
 dialog {
   width: min(480px, calc(100vw - 24px));
@@ -499,5 +506,17 @@ legend {
 
   .figure.hero {
     width: 100%;
+  }
+
+  .bar-cell {
+    display: none;
+  }
+
+  /* Название строки остаётся на месте при прокрутке вбок. */
+  .scroll th:first-child,
+  .scroll td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
   }
 }

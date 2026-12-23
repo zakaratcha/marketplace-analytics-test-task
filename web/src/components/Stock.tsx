@@ -1,9 +1,9 @@
 import type { Dashboard } from '../../../src/analytics/analytics.types';
-import { date, money } from '../format';
+import { date, isoDate, money } from '../format';
 
 interface Props {
   stock: Dashboard['stock'];
-  /** Дата, на которую посчитаны остатки. Пусто, если период не ограничен. */
+  /** Конец периода, на который посчитаны остатки. Пусто, если период не ограничен. */
   asOf: string;
 }
 
@@ -20,7 +20,7 @@ export function Stock({ stock, asOf }: Props) {
 
   return (
     <section className="panel" id="stock">
-      <h2>Остатки {asOf ? `на ${asOf}` : 'сейчас'}</h2>
+      <h2>Остатки {asOf && asOf < isoDate(new Date()) ? `на ${date(asOf)}` : 'сейчас'}</h2>
       {products.length === 0 ? (
         <p className="empty">На складе ничего нет.</p>
       ) : (

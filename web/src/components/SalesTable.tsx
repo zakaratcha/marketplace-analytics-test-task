@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { sumMetrics } from '../../../src/analytics/metrics';
 import type { Sale } from '../../../src/sales/sales.types';
 import { date, money } from '../format';
@@ -10,16 +11,24 @@ interface Props {
 }
 
 const COLUMNS: { key: Exclude<MetricKey, 'expenses'>; name: string }[] = [
+  { key: 'profit', name: 'Прибыль' },
   { key: 'revenue', name: 'Выручка' },
   { key: 'cost', name: 'Себестоимость' },
   { key: 'commission', name: 'Комиссия' },
   { key: 'logistics', name: 'Логистика' },
   { key: 'ads', name: 'Реклама' },
-  { key: 'profit', name: 'Прибыль' },
 ];
 
 /** Продажи с полным расчётом: цена, списанные партии, расходы и прибыль. */
 export function SalesTable({ sales, metric }: Props) {
+  const scroller = useRef<HTMLDivElement>(null);
+
+  // На узком экране выделенный столбец может оказаться за краем.
+  useEffect(() => {
+    const active = scroller.current?.querySelector('th.active');
+    active?.scrollIntoView({ inline: 'end', block: 'nearest' });
+  }, [metric]);
+
   if (sales.length === 0) return <p className="empty">За этот период продаж нет.</p>;
 
   const totals = sumMetrics(sales);
@@ -38,7 +47,7 @@ export function SalesTable({ sales, metric }: Props) {
   };
 
   return (
-    <div className="scroll">
+    <div className="scroll" ref={scroller}>
       <table className="calculation">
         <thead>
           <tr>

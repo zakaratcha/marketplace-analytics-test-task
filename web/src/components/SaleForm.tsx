@@ -4,7 +4,7 @@ import { isoDate } from '../format';
 import { EXPENSE_TYPES } from '../metrics';
 import { integer, kopecks, text, useSubmit } from './useSubmit';
 
-export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: () => void }) {
+export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (date: string) => void }) {
   const { pending, error, handleSubmit } = useSubmit(
     (form) =>
       createSale({
@@ -48,7 +48,7 @@ export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: () =
       </div>
       <label>
         Дата продажи
-        <input name="date" type="date" required defaultValue={isoDate(new Date())} />
+        <input name="date" type="date" required max={isoDate(new Date())} defaultValue={isoDate(new Date())} />
       </label>
       <div className="fields">
         <label>

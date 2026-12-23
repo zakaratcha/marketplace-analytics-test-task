@@ -3,7 +3,7 @@ import { createReceipt } from '../api';
 import { isoDate } from '../format';
 import { integer, kopecks, text, useSubmit } from './useSubmit';
 
-export function ReceiptForm({ products, onSaved }: { products: Product[]; onSaved: () => void }) {
+export function ReceiptForm({ products, onSaved }: { products: Product[]; onSaved: (date: string) => void }) {
   const { pending, error, handleSubmit } = useSubmit(
     (form) =>
       createReceipt({
@@ -29,7 +29,7 @@ export function ReceiptForm({ products, onSaved }: { products: Product[]; onSave
       </datalist>
       <label>
         Дата поступления
-        <input name="date" type="date" required defaultValue={isoDate(new Date())} />
+        <input name="date" type="date" required max={isoDate(new Date())} defaultValue={isoDate(new Date())} />
       </label>
       <div className="fields">
         <label>
