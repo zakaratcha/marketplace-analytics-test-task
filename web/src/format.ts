@@ -25,3 +25,7 @@ export function isoDate(value: Date): string {
   const pad = (part: number) => String(part).padStart(2, '0');
   return `${value.getFullYear()}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`;
 }
+
+/** Подпись к остаткам: прошлая дата или пустая строка, если они актуальны на сегодня. */
+export const pastDate = (periodEnd: string) =>
+  periodEnd && periodEnd < isoDate(new Date()) ? `на ${date(periodEnd)}` : '';

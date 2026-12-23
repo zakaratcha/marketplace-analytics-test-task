@@ -1,4 +1,5 @@
 import type { Catalog } from '../../../src/catalog/catalog.types';
+import { EARLIEST_DATE } from '../../../src/common/dates';
 import { createSale } from '../api';
 import { isoDate } from '../format';
 import { EXPENSE_TYPES } from '../metrics';
@@ -48,7 +49,14 @@ export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (dat
       </div>
       <label>
         Дата продажи
-        <input name="date" type="date" required max={isoDate(new Date())} defaultValue={isoDate(new Date())} />
+        <input
+          name="date"
+          type="date"
+          required
+          min={EARLIEST_DATE}
+          max={isoDate(new Date())}
+          defaultValue={isoDate(new Date())}
+        />
       </label>
       <div className="fields">
         <label>

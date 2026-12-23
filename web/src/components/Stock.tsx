@@ -1,5 +1,5 @@
 import type { Dashboard } from '../../../src/analytics/analytics.types';
-import { date, isoDate, money } from '../format';
+import { date, money, pastDate } from '../format';
 
 interface Props {
   stock: Dashboard['stock'];
@@ -20,7 +20,7 @@ export function Stock({ stock, asOf }: Props) {
 
   return (
     <section className="panel" id="stock">
-      <h2>Остатки {asOf && asOf < isoDate(new Date()) ? `на ${date(asOf)}` : 'сейчас'}</h2>
+      <h2>Остатки {pastDate(asOf) || 'сейчас'}</h2>
       {products.length === 0 ? (
         <p className="empty">На складе ничего нет.</p>
       ) : (
@@ -29,9 +29,9 @@ export function Stock({ stock, asOf }: Props) {
             <thead>
               <tr>
                 <th>Товар и партия</th>
+                <th className="number">Стоимость</th>
                 <th className="number">Осталось, шт.</th>
                 <th className="number">Цена закупки</th>
-                <th className="number">Стоимость</th>
               </tr>
             </thead>
             {products.map(({ id, name, remaining, value, lots }) => (
@@ -41,21 +41,21 @@ export function Stock({ stock, asOf }: Props) {
                     <b>{name}</b>
                   </td>
                   <td className="number">
+                    <b>{money(value)}</b>
+                  </td>
+                  <td className="number">
                     <b>{remaining}</b>
                   </td>
                   <td />
-                  <td className="number">
-                    <b>{money(value)}</b>
-                  </td>
                 </tr>
                 {lots.map((lot) => (
                   <tr key={lot.receiptId} className="sub">
                     <td>партия от {date(lot.receivedOn)}</td>
+                    <td className="number">{money(lot.value)}</td>
                     <td className="number">
                       {lot.remaining} из {lot.received}
                     </td>
                     <td className="number">{money(lot.unitCost)}</td>
-                    <td className="number">{money(lot.value)}</td>
                   </tr>
                 ))}
               </tbody>

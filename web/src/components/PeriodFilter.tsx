@@ -1,5 +1,6 @@
 import type { Period } from '../api';
 import { isoDate } from '../format';
+import { DateInput } from './DateInput';
 
 interface Props {
   period: Period;
@@ -39,20 +40,18 @@ export function PeriodFilter({ period, onChange }: Props) {
       </div>
       <label>
         с{' '}
-        <input
-          type="date"
+        <DateInput
           value={period.from}
           max={period.to || undefined}
-          onChange={(event) => onChange({ ...period, from: event.target.value })}
+          onChange={(from) => onChange({ ...period, from })}
         />
       </label>
       <label>
         по{' '}
-        <input
-          type="date"
+        <DateInput
           value={period.to}
           min={period.from || undefined}
-          onChange={(event) => onChange({ ...period, to: event.target.value })}
+          onChange={(to) => onChange({ ...period, to })}
         />
       </label>
     </div>

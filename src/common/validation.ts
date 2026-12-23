@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { EARLIEST_DATE } from './dates.js';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -9,9 +10,10 @@ const HOUR = 60 * 60 * 1000;
  */
 const latestToday = () => new Date(Date.now() + 14 * HOUR).toISOString().slice(0, 10);
 
-/** Дата состоявшейся операции: будущая дата почти всегда опечатка и завышает остатки. */
+/** Дата состоявшейся операции. Опечатка в годе сдвинула бы очередь FIFO или завысила остатки. */
 export const operationDate = z.iso
-  .date('Укажите дату')
+  .date({ error: 'Укажите дату', abort: true })
+  .refine((date) => date >= EARLIEST_DATE, 'Слишком старая дата, проверьте год')
   .refine((date) => date <= latestToday(), 'Дата не может быть в будущем');
 
 export const quantity = z

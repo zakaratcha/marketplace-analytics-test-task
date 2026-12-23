@@ -1,26 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { Injectable, type OnModuleInit } from '@nestjs/common';
 import { CatalogService } from '../catalog/catalog.service.js';
-import type { Marketplace } from '../catalog/catalog.types.js';
 import { DatabaseService } from '../database/database.service.js';
 import { InventoryService } from '../inventory/inventory.service.js';
 import { SalesService } from '../sales/sales.service.js';
+import { readSeed } from './seed.js';
 
-interface Seed {
-  marketplaces: Marketplace[];
-  receipts: { date: string; product: string; quantity: number; unitCostRub: number }[];
-  sales: {
-    date: string;
-    marketplace: string;
-    product: string;
-    quantity: number;
-    unitPriceRub: number;
-    expensesRub: { commission: number; logistics: number; ads: number };
-  }[];
-}
-
-const SEED_PATH = join(import.meta.dirname, '../../data/seed.json');
 const toKopecks = (rubles: number) => Math.round(rubles * 100);
 
 /** Тестовые данные. В рабочей системе этого модуля нет. */
@@ -39,7 +23,7 @@ export class DemoService implements OnModuleInit {
 
   /** Возвращает базу к содержимому data/seed.json. Файл читается при каждом сбросе. */
   reset(): void {
-    const seed = JSON.parse(readFileSync(SEED_PATH, 'utf8')) as Seed;
+    const seed = readSeed();
 
     this.db.transaction(() => {
       for (const table of ['fifo_allocations', 'sale_expenses', 'sales', 'receipts', 'products', 'marketplaces']) {

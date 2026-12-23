@@ -107,7 +107,7 @@ export function App() {
       {/* При ошибке прежние цифры скрыты: они посчитаны за другой период. */}
       {data && !error && (
         <main className={loading ? 'loading' : undefined} aria-busy={loading}>
-          <Summary totals={data.dashboard.totals} stock={data.dashboard.stock} onOpen={setScope} />
+          <Summary totals={data.dashboard.totals} stock={data.dashboard.stock} asOf={data.period.to} onOpen={setScope} />
           <RevenueSplit totals={data.dashboard.totals} />
           <Profitability report={data.dashboard.report} onOpen={setScope} />
           <div className="columns">

@@ -1,4 +1,5 @@
 import type { Product } from '../../../src/catalog/catalog.types';
+import { EARLIEST_DATE } from '../../../src/common/dates';
 import { createReceipt } from '../api';
 import { isoDate } from '../format';
 import { integer, kopecks, text, useSubmit } from './useSubmit';
@@ -29,7 +30,14 @@ export function ReceiptForm({ products, onSaved }: { products: Product[]; onSave
       </datalist>
       <label>
         Дата поступления
-        <input name="date" type="date" required max={isoDate(new Date())} defaultValue={isoDate(new Date())} />
+        <input
+          name="date"
+          type="date"
+          required
+          min={EARLIEST_DATE}
+          max={isoDate(new Date())}
+          defaultValue={isoDate(new Date())}
+        />
       </label>
       <div className="fields">
         <label>

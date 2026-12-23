@@ -51,7 +51,9 @@ erDiagram
   raw_records |o--o{ sales : "источник"
   raw_records |o--o{ returns : "источник"
   raw_records |o--o{ financial_operations : "источник"
+  accounting_periods ||--o{ period_totals : "хранит итоги закрытия"
   accounting_periods ||--o{ adjustments : "получает корректировки"
+  products ||--o{ period_totals : "относится к товару"
   products ||--o{ adjustments : "относится к товару"
 
   products {
@@ -76,6 +78,7 @@ erDiagram
     int id PK
     int listing_id FK
     int raw_record_id FK "пусто при ручном вводе"
+    text marketplace FK
     text external_id "номер операции на площадке"
     text status "действует или отменена"
     date sold_on
@@ -91,6 +94,7 @@ erDiagram
     int id PK
     int sale_id FK
     int raw_record_id FK
+    text marketplace FK
     text external_id "номер операции на площадке"
     date returned_on
     int quantity
@@ -128,19 +132,29 @@ erDiagram
     text status "открыт или закрыт"
     date closed_on
   }
+  period_totals {
+    int period_id PK
+    int product_id PK
+    text marketplace PK
+    int revenue "копейки"
+    int cost "копейки"
+    int expenses "копейки"
+    int profit "копейки"
+  }
   adjustments {
     int id PK
     int period_id FK "открытый месяц, куда попала разница"
-    text source_month "закрытый месяц, который изменился"
+    int source_period_id FK "закрытый месяц, который изменился"
     int product_id FK
-    int amount "копейки, со знаком"
+    text marketplace FK
+    int amount "изменение прибыли, копейки со знаком"
     text reason
   }
 ```
 
-- **Без дублей.** У продаж, возвратов и финансовых операций уникальны площадка и внешний номер. Повторная загрузка обновляет строку, а не создаёт вторую.
+- **Без дублей.** У продаж и возвратов уникальна пара `(marketplace, external_id)`, у финансовых операций к ней добавляется `type`. Повторная загрузка обновляет строку, а не создаёт вторую.
 - **История изменений.** `raw_records` хранит каждую версию ответа, новая строка появляется, только если изменился `payload_hash`. Видно, что и когда поменяла площадка.
-- **Закрытый месяц.** Его цифры не пересчитываются. Разница от изменений задним числом пишется в `adjustments` открытого месяца с указанием причины.
+- **Закрытый месяц.** При закрытии итоги отчёта по каждому товару и площадке копируются в `period_totals`, и отчёт за этот месяц дальше читает их. Списания FIFO при записи задним числом по-прежнему пересчитываются по всей истории, иначе остатки стали бы неверными. После пересчёта прибыль закрытого месяца сравнивается с `period_totals` и уже внесёнными корректировками, а новая разница пишется в `adjustments` открытого месяца с причиной.
 
 Чем прототип проще:
 

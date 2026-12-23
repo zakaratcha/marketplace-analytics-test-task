@@ -246,8 +246,9 @@ main.loading {
   white-space: nowrap;
 }
 
+/* На узком экране длинная сумма уменьшается, чтобы поместиться целиком. */
 .figure.hero strong {
-  font-size: 48px;
+  font-size: min(48px, calc((100vw - 90px) / (var(--length) * 0.6)));
   line-height: 1.1;
 }
 
