@@ -18,7 +18,9 @@ export class DemoService implements OnModuleInit {
   ) {}
 
   onModuleInit(): void {
-    if (this.catalog.getCatalog().marketplaces.length === 0) this.reset();
+    if (this.catalog.getCatalog().marketplaces.length === 0) {
+      this.reset();
+    }
   }
 
   /** Возвращает базу к содержимому data/seed.json. Файл читается при каждом сбросе. */
@@ -29,7 +31,9 @@ export class DemoService implements OnModuleInit {
       for (const table of ['fifo_allocations', 'sale_expenses', 'sales', 'receipts', 'products', 'marketplaces']) {
         this.db.run(`DELETE FROM ${table}`);
       }
-      seed.marketplaces.forEach((marketplace) => this.catalog.addMarketplace(marketplace));
+      for (const marketplace of seed.marketplaces) {
+        this.catalog.addMarketplace(marketplace);
+      }
       for (const { date, product, quantity, unitCostRub } of seed.receipts) {
         this.inventory.addReceipt({ date, productName: product, quantity, unitCost: toKopecks(unitCostRub) });
       }

@@ -16,7 +16,9 @@ export class DatabaseService implements OnApplicationShutdown {
   private readonly db: DatabaseSync;
 
   constructor(path: string) {
-    if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
+    if (path !== ':memory:') {
+      mkdirSync(dirname(path), { recursive: true });
+    }
     this.db = new DatabaseSync(path);
     this.db.exec(loadSql('schema.sql'));
   }
@@ -36,7 +38,9 @@ export class DatabaseService implements OnApplicationShutdown {
 
   /** Вложенный вызов присоединяется к уже открытой транзакции. */
   transaction<T>(work: () => T): T {
-    if (this.db.isTransaction) return work();
+    if (this.db.isTransaction) {
+      return work();
+    }
     this.db.exec('BEGIN IMMEDIATE');
     try {
       const result = work();

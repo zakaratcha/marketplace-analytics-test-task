@@ -47,13 +47,25 @@ export function Profitability({ report, onOpen }: Props) {
           <thead>
             <tr>
               <Cell head>{grouping === 'marketplace' ? 'Площадка' : 'Товар'}</Cell>
-              <Cell head number>Прибыль</Cell>
+              <Cell head number>
+                Прибыль
+              </Cell>
               <Cell head chart aria-hidden="true" />
-              <Cell head number>Маржа</Cell>
-              <Cell head number>Выручка</Cell>
-              <Cell head number>Себестоимость</Cell>
-              <Cell head number>Расходы</Cell>
-              <Cell head number>Продано, шт.</Cell>
+              <Cell head number>
+                Маржа
+              </Cell>
+              <Cell head number>
+                Выручка
+              </Cell>
+              <Cell head number>
+                Себестоимость
+              </Cell>
+              <Cell head number>
+                Расходы
+              </Cell>
+              <Cell head number>
+                Продано, шт.
+              </Cell>
             </tr>
           </thead>
           <tbody>

@@ -35,7 +35,9 @@ export function parseSeed(json: string): Seed {
     throw new BadRequestException(`data/seed.json: файл не читается как JSON (${(error as Error).message})`);
   }
   const result = seedSchema.safeParse(content);
-  if (result.success) return result.data;
+  if (result.success) {
+    return result.data;
+  }
   throw new BadRequestException(
     result.error.issues.map(({ path, message }) => `data/seed.json, ${path.join('.')}: ${message}`),
   );

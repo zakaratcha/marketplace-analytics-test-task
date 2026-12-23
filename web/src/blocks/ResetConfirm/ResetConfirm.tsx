@@ -38,9 +38,7 @@ export function ResetConfirm({ onDone, onCancel }: Props) {
         </Message>
       )}
       <div className={cnResetConfirm('Actions')}>
-        <Button onClick={onCancel}>
-          Отмена
-        </Button>
+        <Button onClick={onCancel}>Отмена</Button>
         <Button primary disabled={pending} onClick={handleReset}>
           {pending ? 'Возвращаем…' : 'Удалить и вернуть'}
         </Button>

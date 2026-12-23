@@ -34,15 +34,21 @@ export function allocateFifo(receipts: Movement[], sales: Movement[]): Allocatio
     let needed = sale.quantity;
 
     for (const lot of lots) {
-      if (needed === 0 || lot.date > sale.date) break;
+      if (needed === 0 || lot.date > sale.date) {
+        break;
+      }
       const taken = Math.min(needed, lot.left);
-      if (taken === 0) continue;
+      if (taken === 0) {
+        continue;
+      }
       lot.left -= taken;
       needed -= taken;
       allocations.push({ saleId: sale.id, receiptId: lot.id, quantity: taken });
     }
 
-    if (needed > 0) throw new StockShortageError(sale, sale.quantity - needed);
+    if (needed > 0) {
+      throw new StockShortageError(sale, sale.quantity - needed);
+    }
   }
 
   return allocations;

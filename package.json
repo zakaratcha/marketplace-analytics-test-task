@@ -12,6 +12,8 @@
     "start": "npm run build && node dist/main.js",
     "dev:web": "vite",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json",
+    "lint": "biome check",
+    "lint:fix": "biome check --write",
     "test": "vitest run"
   },
   "dependencies": {
@@ -24,6 +26,7 @@
   },
   "devDependencies": {
     "@bem-react/classname": "^1.8.0",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

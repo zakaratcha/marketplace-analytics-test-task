@@ -12,6 +12,7 @@ interface Props {
 /** Ряд кнопок, из которых выбрана одна. */
 export function Segments({ label, items }: Props) {
   return (
+    // biome-ignore lint/a11y/useAriaPropsSupportedByRole: подпись и роль group появляются только вместе
     <div className={cnSegments()} role={label && 'group'} aria-label={label}>
       {items.map(({ name, active, onClick }) => (
         <button

@@ -30,7 +30,9 @@ export function Operations({ sales, receipts }: { sales: Sale[]; receipts: Recei
 }
 
 function ReceiptsTable({ receipts }: { receipts: Receipt[] }) {
-  if (receipts.length === 0) return <Message>За этот период поступлений нет.</Message>;
+  if (receipts.length === 0) {
+    return <Message>За этот период поступлений нет.</Message>;
+  }
 
   return (
     <Table>
@@ -38,9 +40,15 @@ function ReceiptsTable({ receipts }: { receipts: Receipt[] }) {
         <tr>
           <Cell head>Дата</Cell>
           <Cell head>Товар</Cell>
-          <Cell head number>Количество, шт.</Cell>
-          <Cell head number>Цена закупки</Cell>
-          <Cell head number>Сумма</Cell>
+          <Cell head number>
+            Количество, шт.
+          </Cell>
+          <Cell head number>
+            Цена закупки
+          </Cell>
+          <Cell head number>
+            Сумма
+          </Cell>
         </tr>
       </thead>
       <tbody>
@@ -56,8 +64,12 @@ function ReceiptsTable({ receipts }: { receipts: Receipt[] }) {
       </tbody>
       <tfoot>
         <tr>
-          <Cell total colSpan={4}>Итого</Cell>
-          <Cell total number>{money(receipts.reduce((sum, { total }) => sum + total, 0))}</Cell>
+          <Cell total colSpan={4}>
+            Итого
+          </Cell>
+          <Cell total number>
+            {money(receipts.reduce((sum, { total }) => sum + total, 0))}
+          </Cell>
         </tr>
       </tfoot>
     </Table>

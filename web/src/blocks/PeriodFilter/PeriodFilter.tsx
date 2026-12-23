@@ -14,10 +14,8 @@ interface Props {
 
 function getPresets(): { name: string; period: Period }[] {
   const today = new Date();
-  const shift = (days: number) =>
-    isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + days));
-  const month = (offset: number, day: number) =>
-    isoDate(new Date(today.getFullYear(), today.getMonth() + offset, day));
+  const shift = (days: number) => isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + days));
+  const month = (offset: number, day: number) => isoDate(new Date(today.getFullYear(), today.getMonth() + offset, day));
 
   return [
     { name: 'Всё время', period: { from: '', to: '' } },
@@ -30,6 +28,7 @@ function getPresets(): { name: string; period: Period }[] {
 
 export function PeriodFilter({ period, onChange }: Props) {
   return (
+    // biome-ignore lint/a11y/useSemanticElements: fieldset приносит свои отступы и рамку
     <div className={cnPeriodFilter()} role="group" aria-label="Период">
       <Segments
         items={getPresets().map(({ name, period: preset }) => ({
@@ -47,12 +46,7 @@ export function PeriodFilter({ period, onChange }: Props) {
         />
       </label>
       <label className={cnPeriodFilter('Label')}>
-        по{' '}
-        <DateInput
-          value={period.to}
-          min={period.from || undefined}
-          onChange={(to) => onChange({ ...period, to })}
-        />
+        по <DateInput value={period.to} min={period.from || undefined} onChange={(to) => onChange({ ...period, to })} />
       </label>
     </div>
   );

@@ -30,8 +30,12 @@ export interface Group extends Metrics {
 export function groupReport(report: ReportRow[], grouping: Grouping): Group[] {
   const describe = (row: ReportRow): Omit<Group, keyof Metrics> => {
     const { productId, productName, marketplace, marketplaceName } = row;
-    if (grouping === 'product') return { key: String(productId), name: productName, productId };
-    if (grouping === 'marketplace') return { key: marketplace, name: marketplaceName, marketplace };
+    if (grouping === 'product') {
+      return { key: String(productId), name: productName, productId };
+    }
+    if (grouping === 'marketplace') {
+      return { key: marketplace, name: marketplaceName, marketplace };
+    }
     return { key: `${productId}:${marketplace}`, name: `${productName}, ${marketplaceName}`, productId, marketplace };
   };
 

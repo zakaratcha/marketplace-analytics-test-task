@@ -12,6 +12,7 @@ interface Props {
 
 export function Field({ label, hint, children }: Props) {
   return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: поле ввода приходит в children
     <label className={cnField()}>
       {label}
       {children}

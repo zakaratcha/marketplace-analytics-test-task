@@ -22,10 +22,9 @@ export class CostingService {
     );
     const allocations = this.allocate(receipts, sales);
 
-    this.db.run(
-      'DELETE FROM fifo_allocations WHERE sale_id IN (SELECT id FROM sales WHERE product_id = :productId)',
-      { productId },
-    );
+    this.db.run('DELETE FROM fifo_allocations WHERE sale_id IN (SELECT id FROM sales WHERE product_id = :productId)', {
+      productId,
+    });
     for (const { saleId, receiptId, quantity } of allocations) {
       this.db.run(
         'INSERT INTO fifo_allocations (sale_id, receipt_id, quantity) VALUES (:saleId, :receiptId, :quantity)',
@@ -38,7 +37,9 @@ export class CostingService {
     try {
       return allocateFifo(receipts, sales);
     } catch (error) {
-      if (!(error instanceof StockShortageError)) throw error;
+      if (!(error instanceof StockShortageError)) {
+        throw error;
+      }
       const { sale, available } = error;
       const date = sale.date.split('-').reverse().join('.');
       throw new ConflictException(

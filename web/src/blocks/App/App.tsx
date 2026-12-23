@@ -42,13 +42,16 @@ export function App() {
   const [scope, setScope] = useState<Scope | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: смена version запрашивает данные заново
   useEffect(() => {
     // Ответ на прошлый период не должен затереть более новый.
     let stale = false;
     setLoading(true);
     Promise.all([getDashboard(period), getCatalog()])
       .then(([dashboard, catalog]) => {
-        if (stale) return;
+        if (stale) {
+          return;
+        }
         setData({ dashboard, catalog, period });
         setError('');
       })
@@ -111,7 +114,12 @@ export function App() {
       {/* При ошибке прежние цифры скрыты, при загрузке недоступны: они посчитаны за другой период. */}
       {data && !error && (
         <main className={cnApp('Content', { loading })} aria-busy={loading} inert={loading}>
-          <Summary totals={data.dashboard.totals} stock={data.dashboard.stock} asOf={data.period.to} onOpen={setScope} />
+          <Summary
+            totals={data.dashboard.totals}
+            stock={data.dashboard.stock}
+            asOf={data.period.to}
+            onOpen={setScope}
+          />
           <RevenueSplit totals={data.dashboard.totals} />
           <Profitability report={data.dashboard.report} onOpen={setScope} />
           <div className={cnApp('Columns')}>

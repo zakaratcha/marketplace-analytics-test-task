@@ -17,11 +17,15 @@ export function DateInput({ value, min = EARLIEST_DATE, max, onChange }: Props) 
   const ref = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (ref.current && ref.current.value !== value) ref.current.value = value;
+    if (ref.current && ref.current.value !== value) {
+      ref.current.value = value;
+    }
   }, [value]);
 
   const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
-    if (target.value === '' || target.value >= EARLIEST_DATE) onChange(target.value);
+    if (target.value === '' || target.value >= EARLIEST_DATE) {
+      onChange(target.value);
+    }
   };
 
   return (

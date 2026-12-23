@@ -14,8 +14,12 @@ export class SalesService {
   ) {}
 
   addSale({ date, marketplace, productId, quantity, unitPrice, expenses }: CreateSale): number {
-    if (!this.catalog.findProduct(productId)) throw new BadRequestException('Такого товара нет');
-    if (!this.catalog.findMarketplace(marketplace)) throw new BadRequestException('Такой площадки нет');
+    if (!this.catalog.findProduct(productId)) {
+      throw new BadRequestException('Такого товара нет');
+    }
+    if (!this.catalog.findMarketplace(marketplace)) {
+      throw new BadRequestException('Такой площадки нет');
+    }
 
     return this.db.transaction(() => {
       const saleId = this.db.run(

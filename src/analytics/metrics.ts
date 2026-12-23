@@ -3,10 +3,19 @@ import type { Metrics } from '../sales/sales.types.js';
 /** Складывает показатели. Маржа здесь не хранится: доли складывать нельзя, её считают от итогов. */
 export function sumMetrics(rows: Metrics[]): Metrics {
   const total: Metrics = {
-    quantity: 0, revenue: 0, cost: 0, commission: 0, logistics: 0, ads: 0, expenses: 0, profit: 0,
+    quantity: 0,
+    revenue: 0,
+    cost: 0,
+    commission: 0,
+    logistics: 0,
+    ads: 0,
+    expenses: 0,
+    profit: 0,
   };
   for (const row of rows) {
-    for (const key of Object.keys(total) as (keyof Metrics)[]) total[key] += row[key];
+    for (const key of Object.keys(total) as (keyof Metrics)[]) {
+      total[key] += row[key];
+    }
   }
   return total;
 }

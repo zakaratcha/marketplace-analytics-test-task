@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/*.md", "!data", "!package-lock.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "javascript": {
+    "parser": { "unsafeParameterDecoratorsEnabled": true },
+    "formatter": { "quoteStyle": "single" }
+  },
+  "css": { "formatter": { "quoteStyle": "single" } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noNestedTernary": "error",
+        "noNonNullAssertion": "off",
+        "useBlockStatements": "error",
+        "useImportType": "error",
+        "useSelfClosingElements": "error"
+      },
+      "suspicious": { "noDoubleEquals": "error" }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**"],
+      "linter": { "domains": { "react": "none" }, "rules": { "style": { "useImportType": "off" } } }
+    },
+    {
+      "includes": ["web/**"],
+      "linter": {
+        "domains": { "react": "recommended" },
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": {
+              "level": "error",
+              "options": { "inputComponents": ["DateInput", "NumberInput"] }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

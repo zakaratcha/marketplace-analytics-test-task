@@ -28,8 +28,12 @@ const post = <T>(path: string, body?: unknown) =>
 
 export function getDashboard({ from, to }: Period): Promise<Dashboard> {
   const query = new URLSearchParams();
-  if (from) query.set('from', from);
-  if (to) query.set('to', to);
+  if (from) {
+    query.set('from', from);
+  }
+  if (to) {
+    query.set('to', to);
+  }
   return request(`dashboard?${query}`);
 }
 

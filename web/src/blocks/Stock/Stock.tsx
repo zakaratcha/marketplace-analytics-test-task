@@ -30,9 +30,15 @@ export function Stock({ stock, asOf }: Props) {
           <thead>
             <tr>
               <Cell head>Товар и партия</Cell>
-              <Cell head number>Стоимость</Cell>
-              <Cell head number>Осталось, шт.</Cell>
-              <Cell head number>Цена закупки</Cell>
+              <Cell head number>
+                Стоимость
+              </Cell>
+              <Cell head number>
+                Осталось, шт.
+              </Cell>
+              <Cell head number>
+                Цена закупки
+              </Cell>
             </tr>
           </thead>
           {products.map(({ id, name, remaining, value, lots }) => (
@@ -52,11 +58,15 @@ export function Stock({ stock, asOf }: Props) {
               {lots.map((lot) => (
                 <tr key={lot.receiptId}>
                   <Cell sub>партия от {date(lot.receivedOn)}</Cell>
-                  <Cell sub number>{money(lot.value)}</Cell>
+                  <Cell sub number>
+                    {money(lot.value)}
+                  </Cell>
                   <Cell sub number>
                     {integer(lot.remaining)} из {integer(lot.received)}
                   </Cell>
-                  <Cell sub number>{money(lot.unitCost)}</Cell>
+                  <Cell sub number>
+                    {money(lot.unitCost)}
+                  </Cell>
                 </tr>
               ))}
             </tbody>

@@ -37,7 +37,9 @@ export function Modal({ title, wide, onClose, children }: Props) {
       }}
     >
       <div className={cnModal('Head')}>
-        <h2 className={cnModal('Title')} id={titleId}>{title}</h2>
+        <h2 className={cnModal('Title')} id={titleId}>
+          {title}
+        </h2>
         <Button link onClick={onClose}>
           Закрыть
         </Button>

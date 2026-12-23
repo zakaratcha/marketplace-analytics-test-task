@@ -54,8 +54,12 @@ export function Expenses({ report, totals, onOpen }: Props) {
             <thead>
               <tr>
                 <Cell head>Товар и площадка</Cell>
-                <Cell head number>Расходы</Cell>
-                <Cell head number>От выручки</Cell>
+                <Cell head number>
+                  Расходы
+                </Cell>
+                <Cell head number>
+                  От выручки
+                </Cell>
               </tr>
             </thead>
             <tbody>

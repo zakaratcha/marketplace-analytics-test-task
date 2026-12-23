@@ -30,20 +30,27 @@ export function SalesTable({ sales, metric }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
 
   // На узком экране выделенный столбец может оказаться за краем.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: metric меняет, какой столбец выделен
   useEffect(() => {
     const active = scroller.current?.querySelector('.Table-Cell_active');
     active?.scrollIntoView({ inline: 'end', block: 'nearest' });
   }, [metric]);
 
-  if (sales.length === 0) return <Message>За этот период продаж нет.</Message>;
+  if (sales.length === 0) {
+    return <Message>За этот период продаж нет.</Message>;
+  }
 
   const totals = sumMetrics(sales);
   const isActive = (key: MetricKey) =>
     key === metric || (metric === 'expenses' && ['commission', 'logistics', 'ads'].includes(key));
 
   const explain = (sale: Sale, key: MetricKey) => {
-    if (key === 'revenue') return `${integer(sale.quantity)} × ${money(sale.unitPrice)}`;
-    if (key !== 'cost') return null;
+    if (key === 'revenue') {
+      return `${integer(sale.quantity)} × ${money(sale.unitPrice)}`;
+    }
+    if (key !== 'cost') {
+      return null;
+    }
     return sale.lots.map((lot) => (
       <span key={lot.receiptId} className={cnSalesTable('Lot')}>
         {integer(lot.quantity)} × {money(lot.unitCost)}, партия от {date(lot.receivedOn)}
