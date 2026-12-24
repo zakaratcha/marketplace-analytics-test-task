@@ -17,8 +17,9 @@ export class CatalogService {
     };
   }
 
-  findProduct(id: number): Product | undefined {
-    return this.db.get<Product>('SELECT id, name FROM products WHERE id = :id', { id });
+  findProduct(name: string): Product | undefined {
+    // LOWER в SQLite не меняет регистр кириллицы, поэтому сравнение здесь.
+    return this.getCatalog().products.find((product) => toKey(product.name) === toKey(name));
   }
 
   findMarketplace(code: string): Marketplace | undefined {
@@ -26,9 +27,10 @@ export class CatalogService {
   }
 
   findOrCreateProduct(name: string): number {
-    // LOWER в SQLite не меняет регистр кириллицы, поэтому сравнение здесь.
-    const existing = this.getCatalog().products.find((product) => toKey(product.name) === toKey(name));
-    return existing?.id ?? this.db.run('INSERT INTO products (name) VALUES (:name)', { name: cleanSpaces(name) });
+    return (
+      this.findProduct(name)?.id ??
+      this.db.run('INSERT INTO products (name) VALUES (:name)', { name: cleanSpaces(name) })
+    );
   }
 
   addMarketplace({ code, name }: Marketplace): void {

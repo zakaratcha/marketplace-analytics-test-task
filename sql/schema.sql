@@ -51,6 +51,13 @@ CREATE TABLE IF NOT EXISTS fifo_allocations (
 
 CREATE INDEX IF NOT EXISTS fifo_allocations_receipt ON fifo_allocations (receipt_id);
 
+-- Уже сохранённые запросы. Повторная отправка с тем же ключом не создаёт дубль.
+CREATE TABLE IF NOT EXISTS operation_requests (
+  key          TEXT    PRIMARY KEY,
+  payload      TEXT    NOT NULL,
+  operation_id INTEGER NOT NULL
+) STRICT;
+
 -- Финансовый результат каждой продажи. Прибыль считается только здесь:
 -- и сводный отчёт, и детализация читают это представление.
 -- Партии и расходы сворачиваются до соединения с продажей, иначе продажа

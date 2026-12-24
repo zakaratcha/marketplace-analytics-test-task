@@ -14,8 +14,8 @@ const ALL_TIME = { from: '0001-01-01', to: '9999-12-31' };
 let inventory: InventoryService;
 let sales: SalesService;
 let analytics: AnalyticsService;
-let productA: number;
-let productB: number;
+const productA = 'Товар А';
+const productB = 'Товар Б';
 
 // Данные заданы здесь, а не взяты из data/seed.json: его можно менять, не ломая тесты.
 beforeEach(() => {
@@ -31,8 +31,6 @@ beforeEach(() => {
   inventory.addReceipt({ date: '2026-12-01', productName: 'Товар А', quantity: 1, unitCost: rub(800) });
   inventory.addReceipt({ date: '2026-12-03', productName: 'Товар А', quantity: 3, unitCost: rub(1000) });
   inventory.addReceipt({ date: '2026-12-04', productName: 'Товар Б', quantity: 5, unitCost: rub(600) });
-  productA = catalog.findOrCreateProduct('Товар А');
-  productB = catalog.findOrCreateProduct('Товар Б');
   sell('2026-12-05', 'ozon', productA, 2, 1500, [300, 100, 150]);
   sell('2026-12-06', 'wb', productA, 1, 1500, [150, 50, 100]);
   sell('2026-12-07', 'ozon', productB, 2, 1200, [240, 120, 80]);
@@ -41,7 +39,7 @@ beforeEach(() => {
 function sell(
   date: string,
   marketplace: string,
-  productId: number,
+  productName: string,
   quantity: number,
   price: number,
   [commission, logistics, ads]: [number, number, number],
@@ -49,7 +47,7 @@ function sell(
   return sales.addSale({
     date,
     marketplace,
-    productId,
+    productName,
     quantity,
     unitPrice: rub(price),
     expenses: { commission: rub(commission), logistics: rub(logistics), ads: rub(ads) },
@@ -126,13 +124,25 @@ describe('новые операции', () => {
     inventory.addReceipt({ date: '2026-12-08', productName: ' товар  а ', quantity: 1, unitCost: rub(900) });
 
     const { stock } = analytics.getDashboard(ALL_TIME);
-    expect(stock.lots.filter(({ productId }) => productId === productA)).toHaveLength(2);
+    expect(stock.lots.filter(({ productName }) => productName === productA)).toHaveLength(2);
   });
 
   it('продажа сверх остатка отклоняется и ничего не меняет', () => {
     const before = analytics.getDashboard(ALL_TIME);
 
     expect(() => sell('2026-12-08', 'wb', productA, 2, 1500, [0, 0, 0])).toThrow('Не хватает товара');
+    expect(analytics.getDashboard(ALL_TIME)).toEqual(before);
+  });
+
+  it('операция, с которой отчёт перестал бы открываться, отклоняется', () => {
+    const huge = { date: '2026-12-08', productName: 'Товар В', quantity: 1_000_000, unitCost: rub(10_000_000) };
+    // Девять поступлений это 9 × 10¹⁵ копеек, десятое выходит за Number.MAX_SAFE_INTEGER.
+    for (let i = 0; i < 9; i++) {
+      inventory.addReceipt(huge);
+    }
+
+    const before = analytics.getDashboard(ALL_TIME);
+    expect(() => inventory.addReceipt(huge)).toThrow('Общая сумма операций слишком большая');
     expect(analytics.getDashboard(ALL_TIME)).toEqual(before);
   });
 

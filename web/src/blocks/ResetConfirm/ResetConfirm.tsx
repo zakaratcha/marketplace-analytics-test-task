@@ -1,7 +1,7 @@
 import './ResetConfirm.scss';
 import { cn } from '@bem-react/classname';
 import { useState } from 'react';
-import { resetDemo } from '../../api';
+import { NoAnswerError, resetDemo } from '../../api';
 import { Button } from '../Button/Button';
 import { Message } from '../Message/Message';
 
@@ -24,7 +24,12 @@ export function ResetConfirm({ onDone, onCancel }: Props) {
       await resetDemo();
       onDone();
     } catch (reason) {
-      setError((reason as Error).message);
+      const { message } = reason as Error;
+      setError(
+        reason instanceof NoAnswerError
+          ? `${message} Данные могли уже вернуться к тестовым.`
+          : `Данные не изменились. ${message}`,
+      );
       setPending(false);
     }
   };
@@ -34,7 +39,7 @@ export function ResetConfirm({ onDone, onCancel }: Props) {
       <p>Все добавленные поступления и продажи удалятся, останутся данные из data/seed.json.</p>
       {error && (
         <Message error role="alert">
-          Данные не изменились. {error}
+          {error}
         </Message>
       )}
       <div className={cnResetConfirm('Actions')}>

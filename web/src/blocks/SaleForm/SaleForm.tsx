@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Catalog } from '../../../../src/catalog/catalog.types';
 import { EARLIEST_DATE } from '../../../../src/common/dates';
 import { createSale } from '../../api';
@@ -10,20 +11,26 @@ import { Input, Select } from '../Input/Input';
 import { NumberInput } from '../NumberInput/NumberInput';
 
 export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (date: string) => void }) {
+  // Список товаров не меняется, пока форма открыта: иначе после обновления данных
+  // в поле молча подставился бы другой товар.
+  const [{ products, marketplaces }] = useState(catalog);
   const { pending, error, handleSubmit } = useSubmit(
-    (form) =>
-      createSale({
-        date: text(form, 'date'),
-        marketplace: text(form, 'marketplace'),
-        productId: integer(form, 'productId'),
-        quantity: integer(form, 'quantity'),
-        unitPrice: kopecks(form, 'unitPrice'),
-        expenses: {
-          commission: kopecks(form, 'commission'),
-          logistics: kopecks(form, 'logistics'),
-          ads: kopecks(form, 'ads'),
+    (form, key) =>
+      createSale(
+        {
+          date: text(form, 'date'),
+          marketplace: text(form, 'marketplace'),
+          productName: text(form, 'product'),
+          quantity: integer(form, 'quantity'),
+          unitPrice: kopecks(form, 'unitPrice'),
+          expenses: {
+            commission: kopecks(form, 'commission'),
+            logistics: kopecks(form, 'logistics'),
+            ads: kopecks(form, 'ads'),
+          },
         },
-      }),
+        key,
+      ),
     onSaved,
   );
 
@@ -31,9 +38,9 @@ export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (dat
     <Form submitText="Добавить продажу" pending={pending} error={error} onSubmit={handleSubmit}>
       <FormRow>
         <Field label="Товар">
-          <Select name="productId" required>
-            {catalog.products.map(({ id, name }) => (
-              <option key={id} value={id}>
+          <Select name="product" required>
+            {products.map(({ id, name }) => (
+              <option key={id} value={name}>
                 {name}
               </option>
             ))}
@@ -41,7 +48,7 @@ export function SaleForm({ catalog, onSaved }: { catalog: Catalog; onSaved: (dat
         </Field>
         <Field label="Площадка">
           <Select name="marketplace" required>
-            {catalog.marketplaces.map(({ code, name }) => (
+            {marketplaces.map(({ code, name }) => (
               <option key={code} value={code}>
                 {name}
               </option>

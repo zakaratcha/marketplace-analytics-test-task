@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { Global, Module } from '@nestjs/common';
 import { DatabaseService } from './database.service.js';
+import { IdempotencyService } from './idempotency.service.js';
 
 const DEFAULT_PATH = join(import.meta.dirname, '../../data/app.db');
 
@@ -11,7 +12,8 @@ const DEFAULT_PATH = join(import.meta.dirname, '../../data/app.db');
       provide: DatabaseService,
       useFactory: () => new DatabaseService(process.env.DB_PATH ?? DEFAULT_PATH),
     },
+    IdempotencyService,
   ],
-  exports: [DatabaseService],
+  exports: [DatabaseService, IdempotencyService],
 })
 export class DatabaseModule {}

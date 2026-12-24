@@ -23,7 +23,10 @@ import { Summary } from '../Summary/Summary';
 
 const cnApp = cn('App');
 
-type Dialog = 'receipt' | 'sale' | 'reset' | null;
+/** Каждое открытие создаёт новый объект, поэтому два окна одного вида не перепутать. */
+interface Dialog {
+  kind: 'receipt' | 'sale' | 'reset';
+}
 
 interface Loaded {
   dashboard: Dashboard;
@@ -40,7 +43,7 @@ export function App() {
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [scope, setScope] = useState<Scope | null>(null);
-  const [dialog, setDialog] = useState<Dialog>(null);
+  const [dialog, setDialog] = useState<Dialog | null>(null);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: смена version запрашивает данные заново
   useEffect(() => {
@@ -62,7 +65,10 @@ export function App() {
     };
   }, [period, version]);
 
+  const openDialog = (kind: Dialog['kind']) => setDialog({ kind });
   const closeDialog = () => setDialog(null);
+  // Пока шёл ответ, пользователь мог закрыть окно и открыть другое. Чужое окно не закрываем.
+  const closeAnswered = () => setDialog((current) => (current === dialog ? null : current));
   const refresh = () => setVersion((current) => current + 1);
   const handlePeriodChange = (next: Period) => {
     setNotice('');
@@ -70,12 +76,12 @@ export function App() {
   };
   const handleSaved = (savedOn: string) => {
     const isVisible = (!period.from || savedOn >= period.from) && (!period.to || savedOn <= period.to);
-    closeDialog();
+    closeAnswered();
     setNotice(`Операция сохранена.${isVisible ? '' : ` Её дата ${date(savedOn)} не входит в выбранный период.`}`);
     refresh();
   };
   const handleReset = () => {
-    closeDialog();
+    closeAnswered();
     setNotice('Тестовые данные возвращены.');
     refresh();
     // Кнопка сброса внизу страницы, а сообщение и цифры вверху.
@@ -87,10 +93,10 @@ export function App() {
       <header className={cnApp('Header')}>
         <h1 className={cnApp('Title')}>Аналитика продаж</h1>
         <div className={cnApp('Actions')}>
-          <Button onClick={() => setDialog('receipt')} disabled={!data}>
+          <Button onClick={() => openDialog('receipt')} disabled={!data}>
             Добавить поступление
           </Button>
-          <Button primary onClick={() => setDialog('sale')} disabled={!data}>
+          <Button primary onClick={() => openDialog('sale')} disabled={!data}>
             Добавить продажу
           </Button>
         </div>
@@ -128,7 +134,7 @@ export function App() {
           </div>
           <Operations sales={data.dashboard.sales} receipts={data.dashboard.receipts} />
           <footer>
-            <Button link onClick={() => setDialog('reset')}>
+            <Button link onClick={() => openDialog('reset')}>
               Вернуть тестовые данные
             </Button>
           </footer>
@@ -140,17 +146,17 @@ export function App() {
           <Details scope={scope} sales={data.dashboard.sales} />
         </Modal>
       )}
-      {data && dialog === 'receipt' && (
+      {data && dialog?.kind === 'receipt' && (
         <Modal title="Новое поступление" onClose={closeDialog}>
           <ReceiptForm products={data.catalog.products} onSaved={handleSaved} />
         </Modal>
       )}
-      {data && dialog === 'sale' && (
+      {data && dialog?.kind === 'sale' && (
         <Modal title="Новая продажа" onClose={closeDialog}>
           <SaleForm catalog={data.catalog} onSaved={handleSaved} />
         </Modal>
       )}
-      {dialog === 'reset' && (
+      {dialog?.kind === 'reset' && (
         <Modal title="Вернуть тестовые данные?" onClose={closeDialog}>
           <ResetConfirm onDone={handleReset} onCancel={closeDialog} />
         </Modal>

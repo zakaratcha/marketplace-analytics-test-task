@@ -10,13 +10,16 @@ import { NumberInput } from '../NumberInput/NumberInput';
 
 export function ReceiptForm({ products, onSaved }: { products: Product[]; onSaved: (date: string) => void }) {
   const { pending, error, handleSubmit } = useSubmit(
-    (form) =>
-      createReceipt({
-        date: text(form, 'date'),
-        productName: text(form, 'product'),
-        quantity: integer(form, 'quantity'),
-        unitCost: kopecks(form, 'unitCost'),
-      }),
+    (form, key) =>
+      createReceipt(
+        {
+          date: text(form, 'date'),
+          productName: text(form, 'product'),
+          quantity: integer(form, 'quantity'),
+          unitCost: kopecks(form, 'unitCost'),
+        },
+        key,
+      ),
     onSaved,
   );
 

@@ -18,7 +18,9 @@ export class DemoService implements OnModuleInit {
   ) {}
 
   onModuleInit(): void {
-    if (this.catalog.getCatalog().marketplaces.length === 0) {
+    const { products, marketplaces } = this.catalog.getCatalog();
+    // Только в новой базе. Если есть хотя бы один товар, сброс удалил бы введённые операции.
+    if (products.length === 0 && marketplaces.length === 0) {
       this.reset();
     }
   }
@@ -28,7 +30,15 @@ export class DemoService implements OnModuleInit {
     const seed = readSeed();
 
     this.db.transaction(() => {
-      for (const table of ['fifo_allocations', 'sale_expenses', 'sales', 'receipts', 'products', 'marketplaces']) {
+      for (const table of [
+        'operation_requests',
+        'fifo_allocations',
+        'sale_expenses',
+        'sales',
+        'receipts',
+        'products',
+        'marketplaces',
+      ]) {
         this.db.run(`DELETE FROM ${table}`);
       }
       for (const marketplace of seed.marketplaces) {
@@ -41,7 +51,7 @@ export class DemoService implements OnModuleInit {
         this.sales.addSale({
           date,
           marketplace,
-          productId: this.catalog.findOrCreateProduct(product),
+          productName: product,
           quantity,
           unitPrice: toKopecks(unitPriceRub),
           expenses: {

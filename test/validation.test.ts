@@ -28,7 +28,7 @@ describe('проверка новой операции', () => {
 describe('проверка data/seed.json', () => {
   it('называет место ошибки', () => {
     const seed = {
-      marketplaces: [],
+      marketplaces: [{ code: 'ozon', name: 'Ozon' }],
       receipts: [{ date: '01.12.2026', product: 'Товар А', quantity: 1.5, unitCostRub: 800 }],
       sales: [],
     };
@@ -40,6 +40,18 @@ describe('проверка data/seed.json', () => {
             'data/seed.json, receipts.0.date: Укажите дату',
             'data/seed.json, receipts.0.quantity: Количество должно быть целым числом',
           ],
+        }),
+      }),
+    );
+  });
+
+  it('требует площадку: пустой справочник означает новую базу', () => {
+    const seed = { marketplaces: [], receipts: [], sales: [] };
+
+    expect(() => parseSeed(JSON.stringify(seed))).toThrow(
+      expect.objectContaining({
+        response: expect.objectContaining({
+          message: ['data/seed.json, marketplaces: Добавьте хотя бы одну площадку'],
         }),
       }),
     );

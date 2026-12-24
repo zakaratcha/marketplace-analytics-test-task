@@ -12,6 +12,7 @@ export class CostingService {
    * Вызывать внутри транзакции, которая добавила операцию.
    */
   rebuild(productId: number): void {
+    this.checkTotals();
     const receipts = this.db.all<Movement>(
       'SELECT id, received_on AS date, quantity FROM receipts WHERE product_id = :productId',
       { productId },
@@ -30,6 +31,21 @@ export class CostingService {
         'INSERT INTO fifo_allocations (sale_id, receipt_id, quantity) VALUES (:saleId, :receiptId, :quantity)',
         { saleId, receiptId, quantity },
       );
+    }
+  }
+
+  /**
+   * Каждая операция в пределах лимитов, но их сумма может превысить точность чисел JavaScript,
+   * и тогда отчёт не откроется. Любой его показатель не больше этой общей суммы.
+   */
+  private checkTotals(): void {
+    const totals = this.db.get<{ amount: number }>(
+      `SELECT (SELECT TOTAL(quantity * unit_price) FROM sales)
+            + (SELECT TOTAL(quantity * unit_cost) FROM receipts)
+            + (SELECT TOTAL(amount) FROM sale_expenses) AS amount`,
+    );
+    if (totals && totals.amount > Number.MAX_SAFE_INTEGER) {
+      throw new ConflictException('Общая сумма операций слишком большая для отчёта. Запись не сохранена.');
     }
   }
 

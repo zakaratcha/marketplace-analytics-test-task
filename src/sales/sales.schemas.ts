@@ -4,7 +4,8 @@ import { money, operationDate, quantity } from '../common/validation.js';
 export const createSaleSchema = z.object({
   date: operationDate,
   marketplace: z.string('Укажите площадку').min(1, 'Укажите площадку'),
-  productId: z.int('Укажите товар').positive('Укажите товар'),
+  /** Название, а не номер: после сброса базы под тем же номером может оказаться другой товар. */
+  productName: z.string('Укажите товар').trim().min(1, 'Укажите товар'),
   quantity,
   unitPrice: money,
   /** Расходы на всю продажу, а не на штуку. */

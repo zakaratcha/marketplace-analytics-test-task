@@ -13,9 +13,10 @@ export class SalesService {
     private readonly costing: CostingService,
   ) {}
 
-  addSale({ date, marketplace, productId, quantity, unitPrice, expenses }: CreateSale): number {
-    if (!this.catalog.findProduct(productId)) {
-      throw new BadRequestException('Такого товара нет');
+  addSale({ date, marketplace, productName, quantity, unitPrice, expenses }: CreateSale): number {
+    const productId = this.catalog.findProduct(productName)?.id;
+    if (!productId) {
+      throw new BadRequestException(`Товар "${productName}" не найден, сначала добавьте его поступление.`);
     }
     if (!this.catalog.findMarketplace(marketplace)) {
       throw new BadRequestException('Такой площадки нет');

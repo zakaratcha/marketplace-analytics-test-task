@@ -2,15 +2,24 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BadRequestException } from '@nestjs/common';
 import { z } from 'zod';
-import { operationDate, quantity } from '../common/validation.js';
+import { MAX_KOPECKS, operationDate, quantity } from '../common/validation.js';
 
 const SEED_PATH = join(import.meta.dirname, '../../data/seed.json');
 
-const rubles = z.number('Укажите сумму числом').nonnegative('Сумма не может быть отрицательной');
+const rubles = z
+  .number('Укажите сумму числом')
+  .nonnegative('Сумма не может быть отрицательной')
+  .max(MAX_KOPECKS / 100, 'Сумма не может быть больше 10 000 000 ₽');
 const name = z.string('Укажите название').trim().min(1, 'Укажите название');
 
 const seedSchema = z.object({
-  marketplaces: z.array(z.object({ code: name, name })),
+  marketplaces: z
+    .array(z.object({ code: name, name }))
+    .min(1, 'Добавьте хотя бы одну площадку')
+    .refine(
+      (items) => new Set(items.map(({ code }) => code)).size === items.length,
+      'Коды площадок не должны повторяться',
+    ),
   receipts: z.array(z.object({ date: operationDate, product: name, quantity, unitCostRub: rubles })),
   sales: z.array(
     z.object({
